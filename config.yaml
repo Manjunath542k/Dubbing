@@ -1,0 +1,57 @@
+# =============================================================================
+# config.yaml — Automatic Multilingual Video Dubbing Pipeline
+# =============================================================================
+
+# Path to the input video (mp4/mkv/mov). Can be overridden with --video.
+input_video: input.mp4
+
+# Source language of the video's audio. "auto" enables Whisper's automatic
+# language detection.
+source_language: auto
+
+# Target dubbing language. Supported ISO-639-1 codes:
+# hi, ta, te, kn, ml, es, fr, de, ar, ja, zh, ko
+target_language: ta
+
+# ASR model size (faster-whisper / CTranslate2). Larger = more accurate,
+# slower, more VRAM. Options: tiny, base, small, medium, large-v3
+asr_model: large-v3
+
+# Translation backend. Tried in this order if the chosen one fails to load:
+# nllb -> seamless -> m2m100 -> marian
+translation_model: nllb
+
+# TTS backend. Tried in this order if the chosen one fails to load:
+# xtts -> melotts -> piper -> bark
+tts_model: xtts
+
+# Zero-shot voice cloning: extracts a reference clip per speaker from the
+# original vocals track and conditions the TTS voice on it (XTTS-v2 / Bark
+# only). Ignored for backends without cloning support.
+use_voice_cloning: true
+
+# Batch size used for ASR/translation batched inference.
+batch_size: 16
+
+# Compute device: "cuda", "cpu", or "auto" (auto-detect at runtime).
+device: cuda
+
+# Keep intermediate files (extracted raw audio, per-segment TTS clips, etc.)
+# for debugging. Set to false to save disk space.
+keep_intermediate_files: true
+
+# Root directory for all pipeline stage outputs.
+workspace_dir: workspace
+
+# Directory for locally cached/downloaded model weights.
+models_dir: models
+
+# Diarization hints (leave null to let pyannote auto-estimate speaker count).
+min_speakers: null
+max_speakers: null
+
+# Resume interrupted runs by skipping stages with a valid checkpoint.
+resume: true
+
+# Target integrated loudness (LUFS) for the final mixed/normalized track.
+target_lufs: -20.0
